@@ -1,0 +1,15 @@
+local RunService = game:GetService("RunService")
+local guiObject = script.Parent  -- your TextLabel, Frame, etc.
+
+-- Light chroma settings
+local saturation = 0.4  -- pastel-like color
+local brightness = 1    -- full brightness
+local hueSpeed = 0.2    -- adjust speed of rainbow
+
+-- Rainbow loop
+local hue = 0
+RunService.RenderStepped:Connect(function(dt)
+	hue = (hue + dt * hueSpeed) % 1
+	local color = Color3.fromHSV(hue, saturation, brightness)
+	guiObject.BackgroundColor3 = color
+end)
